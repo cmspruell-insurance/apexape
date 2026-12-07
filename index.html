@@ -3794,5 +3794,85 @@ body.pc-playing{background:linear-gradient(180deg,#1b1035 0%,#2a1245 34%,#120b26
   },200);
 })();
 </script>
+
+<!-- Idea 26 + I5 (2026-12-07) Lap of the Canopy (additive, lap- prefixed) -->
+<style id="lap-style">
+#lap-panel{margin:12px 0 0;text-align:left;background:rgba(20,32,18,.55);border:1px solid rgba(126,232,150,.4);border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.5}
+#lap-panel .lap-legs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#lap-panel .lap-leg{flex:1 1 100px;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px}
+#lap-panel .lap-leg.lap-done{border-color:#7ee896;background:rgba(126,232,150,.14);font-weight:700}
+#lap-panel .lap-leaf{font-size:18px}
+</style>
+<script id="lap-script">
+(function(){
+"use strict";
+/* LAP OF THE CANOPY (Idea 26 + I5, 2026-12-07): the Daily Climb is framed
+   as a LAP of the canopy with three legs — Branch, Vine, Lookout — each
+   ending in a leaf marker that fills as Sal climbs past it:
+     Branch  fills at one third of the climb's girder rows,
+     Vine    fills at two thirds,
+     Lookout fills when Rosie is reached (the Daily Climb is cleared).
+   Progress is read ONLY from the game's existing climb tracking
+   (AA.bestRank / AA.rowLevels and the daily record) — physics, scoring,
+   prices and saves are untouched. State lives under the NEW key
+   apexape.lap.v1, shaped {v:1, days:{"YYYY-MM-DD":{started,legs:[b,b,b],finished}}}.
+   A missed or unfinished day simply leaves that day's lap unfinished —
+   it is never a penalty, nothing is lost, and this feature uses no
+   streak language at all. A fresh lap is ready the next day. */
+var LAP_KEY='apexape.lap.v1';
+var LAP_LEGS=[
+  { id:'branch', name:'Branch', icon:'\uD83C\uDF3F' },
+  { id:'vine', name:'Vine', icon:'\uD83C\uDF43' },
+  { id:'lookout', name:'Lookout', icon:'\uD83D\uDD2D' }
+];
+function lapDayStr(d){ d=d||new Date(); var m=d.getMonth()+1, dd=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd; }
+function lapLoad(){ try{ var v=JSON.parse(localStorage.getItem(LAP_KEY)||'null'); if(v&&typeof v==='object'){ if(!v.days||typeof v.days!=='object') v.days={}; return v; } }catch(e){} return {v:1, days:{}}; }
+function lapSave(d){ try{ localStorage.setItem(LAP_KEY, JSON.stringify(d)); }catch(e){} }
+function lapToday(d){ var t=lapDayStr(); if(!d.days[t]) d.days[t]={started:false, legs:[false,false,false], finished:false}; return d.days[t]; }
+var anchor=document.getElementById('dailyLine'); if(!anchor) return;
+var panel=document.createElement('div'); panel.id='lap-panel';
+anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+function lapRender(){
+  var d=lapLoad(), t=lapToday(d), today=lapDayStr();
+  var past=null, pastDay='';
+  Object.keys(d.days).sort().forEach(function(k){ if(k<today && d.days[k].started && !d.days[k].finished){ past=d.days[k]; pastDay=k; } });
+  var legs=LAP_LEGS.map(function(L,i){
+    var done=t.legs[i];
+    return '<div class="lap-leg'+(done?' lap-done':'')+'"><span class="lap-leaf">'+(done?'\uD83C\uDF43':'\uD83C\uDF31')+'</span> '+L.name+'<br><span style="font-size:12.5px">'+(done?'Leaf marker filled \u2713':'Leaf marker waiting')+'</span></div>';
+  }).join('');
+  panel.innerHTML='<b>\uD83C\uDF3F Lap of the Canopy</b> \u2014 today\u2019s Daily Climb is one lap: Branch, Vine, then the Lookout where Rosie waits. Each leaf marker fills as you climb past it.'
+    +'<div class="lap-legs">'+legs+'</div>'
+    +(t.finished?'<div style="margin-top:8px">\uD83C\uDFC1 Lap complete \u2014 all three leaf markers filled. Lovely climbing!</div>':(t.started?'<div style="margin-top:8px">Lap in progress \u2014 pick it up any time today from Daily Climb.</div>':'<div style="margin-top:8px">Start today\u2019s lap with the \u2600\uFE0F Daily Climb button.</div>'))
+    +(past?'<div style="margin-top:8px">The lap from '+pastDay+' was left unfinished \u2014 that\u2019s fine, nothing was lost. A fresh lap is ready today.</div>':'');
+}
+var lapWasPlaying=false;
+setInterval(function(){
+  try{
+    var AA=window.AA; if(!AA) return;
+    var daily=!!AA.dailyMode, st=AA.state;
+    var playing=daily && (st==='playing'||st==='ready'||st==='clear');
+    if(playing || (daily && st==='over')){
+      var d=lapLoad(), t=lapToday(d), changed=false;
+      if(playing && !t.started){ t.started=true; changed=true; }
+      var rows=AA.rowLevels, maxR=rows?rows.length-1:0, r=AA.bestRank||0;
+      if(maxR>0){
+        if(r>=Math.ceil(maxR/3) && !t.legs[0]){ t.legs[0]=true; changed=true; if(st==='playing' && typeof flash==='function') flash('\uD83C\uDF43 Leaf marker filled \u2014 Branch leg done!', '#7ee896'); }
+        if(r>=Math.ceil(maxR*2/3) && !t.legs[1]){ t.legs[1]=true; changed=true; if(st==='playing' && typeof flash==='function') flash('\uD83C\uDF43 Leaf marker filled \u2014 Vine leg done!', '#7ee896'); }
+      }
+      var dailyDone=false; try{ dailyDone=!!(AA.daily && AA.daily.lastDone===lapDayStr()); }catch(e){}
+      if((dailyDone || st==='clear') && t.started){
+        if(!t.legs[2]){ t.legs[2]=true; changed=true; }
+        if(!t.finished){ t.finished=true; changed=true; }
+      }
+      if(changed){ lapSave(d); lapRender(); }
+    }
+    if(lapWasPlaying && !playing) lapRender();
+    lapWasPlaying=playing;
+  }catch(e){}
+},300);
+window.__lapCanopy={KEY:LAP_KEY, load:lapLoad, render:lapRender, LEGS:LAP_LEGS};
+lapRender();
+})();
+</script>
 </body>
 </html>
