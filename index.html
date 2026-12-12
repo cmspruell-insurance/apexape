@@ -1498,6 +1498,7 @@ function girderIndexOf(g){
 
 function startRun(daily){
   dailyMode = !!daily;
+  paused = false;   /* a fresh run never inherits a pause (e.g. Help opened from the pause menu, then Start) — update() would freeze on GET READY with the menu hidden */
   score = 0; lives = 3; cycle = 1; stageIdx = 0; runClears = 0; lastWindAt = -1; dawnBannerShown = false;
   runRivets = 0; popups = []; clearFlash();   /* B5/B7 fix 2026-12-08 */
   rng = dailyMode ? mulberry32(dailySeed()) : Math.random;
@@ -1505,7 +1506,7 @@ function startRun(daily){
   loadStage(0);
   state = 'ready'; readyT = 1.15;
   document.body.classList.add('pc-playing', 'pc-state-playing');
-  $('bigOverlay').hidden = true; $('overOverlay').hidden = true; $('helpOverlay').hidden = true;
+  $('bigOverlay').hidden = true; $('overOverlay').hidden = true; $('helpOverlay').hidden = true; $('pcMenu').hidden = true;
   msg('');
   persistGame();
   hudDirty = true;
