@@ -5738,5 +5738,115 @@ render();
 </script>
 <!-- /JAN1 apexape #26 -->
 <div style="height:58vh"></div>
+
+<!-- JAN2 apexape #26 -->
+<section class="d02" id="jan2-apexape-26">
+<style>
+.d02{border:2px solid #C62828;border-radius:16px;padding:16px;margin:22px auto;max-width:560px;background:#fff;color:#212121;font-family:inherit}
+.d02 h3{margin:0 0 6px;font-size:1.12rem;color:#C62828}
+.d02 p{margin:4px 0;line-height:1.45}
+.d02 .status{font-weight:700;margin-top:10px;min-height:1.3em}
+.d02 button{font-size:1rem;padding:12px 14px;border-radius:12px;border:2px solid #C62828;background:#fff;color:#212121;cursor:pointer;min-height:48px}
+.d02 button.done{background:#C62828;color:#fff}
+.d02 button:active{transform:scale(.97)}
+.d02 input[type=text],.d02 textarea,.d02 select{font-size:1rem;padding:11px;border-radius:10px;border:2px solid #9E9E9E;width:100%;box-sizing:border-box;margin:4px 0;min-height:48px}
+.d02 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.d02 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.d02 .grid .cell{min-height:56px;font-size:1.2rem}
+.d02 .card{border:2px dashed #C62828;border-radius:12px;padding:12px;margin:10px 0;background:#FFEBEE}
+.d02 .big{font-size:1.3rem;text-align:center;padding:8px}
+.d02 .scene{font-size:1.6rem;text-align:center;padding:10px;letter-spacing:.1em}
+.d02 .bar{height:12px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD54F,#FF8F00);width:0%}
+.d02 .flip{transform:rotate(180deg);border:1px dashed #9E9E9E;border-radius:12px;padding:10px;margin:10px 0}
+.d02 ul.lst{list-style:none;padding:0;margin:8px 0}
+.d02 ul.lst li{border:1px solid #E0E0E0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.d02 .holdbar{height:10px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .holdbar i{display:block;height:100%;background:#C62828;width:0%}
+body.fm-on section.d02{display:none!important}
+</style>
+<h3>🪝 Sticky-Limb Climb</h3>
+<p>A Daily Climb variant with no jump button at all: tap the next branch to throw an arm to it — release, it sticks — and chain your grabs upward. The ape moves exactly the way the slime does. Daily Climb only; saves untouched.</p><div class="scene tree"></div><div class="row"><button type="button" class="grab">🖐️ Grab the next branch</button></div>
+<p class="status" role="status"></p>
+</section>
+<script>
+(function(){
+var root=document.getElementById('jan2-apexape-26');
+if(!root) return;
+var KEY='jan2.apexape.26.v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+function say(t){ root.querySelector('.status').textContent=t; }
+
+var d=load(); if(typeof d.at!=='number') d.at=0;
+var ARMS=['left arm','right arm'];
+function render(){
+ var lines=[];
+ for(var b=5;b>=1;b--){ lines.push((d.at===b?'🦍→ ':'')+'🌿 branch '+b); }
+ root.querySelector('.tree').innerHTML=lines.join('<br>');
+ if(d.at>=5) say('Top of the canopy 🦍 — five sticky grabs, no jump button anywhere.');
+ else say('Holding branch '+Math.max(1,d.at)+' with your '+(ARMS[d.at%2])+' — grab the next one.');
+}
+root.querySelector('.grab').addEventListener('click', function(){ if(d.at>=5) return; d.at++; save(d); render(); });
+render();
+
+})();
+</script>
+<!-- /JAN2 apexape #26 -->
+
+<!-- JAN2 apexape #31 -->
+<section class="d02" id="jan2-apexape-31">
+<style>
+.d02{border:2px solid #C62828;border-radius:16px;padding:16px;margin:22px auto;max-width:560px;background:#fff;color:#212121;font-family:inherit}
+.d02 h3{margin:0 0 6px;font-size:1.12rem;color:#C62828}
+.d02 p{margin:4px 0;line-height:1.45}
+.d02 .status{font-weight:700;margin-top:10px;min-height:1.3em}
+.d02 button{font-size:1rem;padding:12px 14px;border-radius:12px;border:2px solid #C62828;background:#fff;color:#212121;cursor:pointer;min-height:48px}
+.d02 button.done{background:#C62828;color:#fff}
+.d02 button:active{transform:scale(.97)}
+.d02 input[type=text],.d02 textarea,.d02 select{font-size:1rem;padding:11px;border-radius:10px;border:2px solid #9E9E9E;width:100%;box-sizing:border-box;margin:4px 0;min-height:48px}
+.d02 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.d02 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.d02 .grid .cell{min-height:56px;font-size:1.2rem}
+.d02 .card{border:2px dashed #C62828;border-radius:12px;padding:12px;margin:10px 0;background:#FFEBEE}
+.d02 .big{font-size:1.3rem;text-align:center;padding:8px}
+.d02 .scene{font-size:1.6rem;text-align:center;padding:10px;letter-spacing:.1em}
+.d02 .bar{height:12px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD54F,#FF8F00);width:0%}
+.d02 .flip{transform:rotate(180deg);border:1px dashed #9E9E9E;border-radius:12px;padding:10px;margin:10px 0}
+.d02 ul.lst{list-style:none;padding:0;margin:8px 0}
+.d02 ul.lst li{border:1px solid #E0E0E0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.d02 .holdbar{height:10px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .holdbar i{display:block;height:100%;background:#C62828;width:0%}
+body.fm-on section.d02{display:none!important}
+</style>
+<h3>🔥 Hot-and-Ice Branches</h3>
+<p>Sticky Snap’s surface rules in the canopy. Sun-hot branches can only be gripped for a heartbeat — the glow fades, then the grip goes. Frost branches slide your hand a little before it sticks. Two branch types do the whole difficulty design. Daily Climb only.</p><div class="scene tree">🌿 top leaves<br>🧊 frost branch<br>🔥 sun-hot branch<br>🌱 start</div><div class="row"><button type="button" class="hot">🔥 Grip the hot branch</button><button type="button" class="ice">🧊 Grip the frost branch</button><button type="button" class="top">🌿 Swing to the top leaves</button></div>
+<p class="status" role="status"></p>
+</section>
+<script>
+(function(){
+var root=document.getElementById('jan2-apexape-31');
+if(!root) return;
+var KEY='jan2.apexape.31.v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+function say(t){ root.querySelector('.status').textContent=t; }
+
+var d=load(); var fadeT=null;
+function render(){
+ if(d.top) say('Top leaves 🌿 — hot grip timed, frost slide read, canopy crossed.');
+ else if(d.ice) say('Frost grip stuck 🧊 — now the top leaves.');
+ else if(d.hot) say('Hot grip holding — it is already fading! Get to the frost branch.');
+ else say('Start: the hot branch first — and do not linger on it.');
+}
+root.querySelector('.hot').addEventListener('click', function(){ if(d.hot){ say('Already gripping it — move!'); return; } d.hot=true; d.hotAt=Date.now(); save(d); render(); fadeT=setTimeout(function(){ if(!d.ice&&!d.top){ d.hot=false; save(d); render(); say('The hot grip faded and let go 🔥 — grip it and move faster.'); } },2600); });
+root.querySelector('.ice').addEventListener('click', function(){ if(!d.hot){ say('You need the hot branch first — it is the only way up.'); return; } if(!d.slid){ d.slid=true; save(d); say('The frost slid your hand a little 🧊 — grip again, it sticks the second time.'); return; } d.ice=true; save(d); render(); });
+root.querySelector('.top').addEventListener('click', function(){ if(!d.ice){ say('The top leaves need the frost grip first.'); return; } d.top=true; save(d); render(); });
+render();
+
+})();
+</script>
+<!-- /JAN2 apexape #31 -->
 </body>
 </html>
